@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; color: #ece6da; }
+  canvas { display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  #status { position: fixed; top: 12px; left: 14px; font-size: 13px; line-height: 1.55; pointer-events: none; text-shadow: 0 1px 3px #000; opacity: 0.85; }
+  #status .dim { opacity: 0.6; }
+  #msg { position: fixed; top: 36%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 0.03em; pointer-events: none; opacity: 0; transition: opacity 0.4s; text-shadow: 0 2px 8px #000; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 6, 10, 0.88); cursor: pointer; overflow: auto; }
+  #start .card { max-width: 640px; padding: 26px 32px; line-height: 1.5; font-size: 15px; }
+  #start h1 { margin: 0 0 8px; font-weight: 600; letter-spacing: 0.03em; }
+  #start p { margin: 8px 0; }
+  kbd { display: inline-block; min-width: 1.3em; padding: 0 5px; border: 1px solid #777; border-radius: 4px; font: 12px ui-monospace, monospace; text-align: center; }
+  table { border-collapse: collapse; margin: 10px 0; } td { padding: 2px 14px 2px 0; vertical-align: top; }
+  .go { margin-top: 14px; font-size: 17px; color: #ffd38a; }
+</style>
+</head>
+<body>
+<canvas id="hud"></canvas>
+<div id="status"></div>
+<div id="msg"></div>
+<div id="start"><div class="card">
+  <h1>Cat</h1>
+  <p>You are a cat in an apartment at dusk. Far things are sharp; anything closer than about half a metre is a blur.
+  A mouse lives in the front wall and only comes out when the lamp is off (<kbd>L</kbd>). Find it by ear, creep close,
+  and let your whiskers tell you where it is: a strike only lands on it if your whiskers just felt it.
+  Keep them on it too long, though, and it notices. Everything else in the room is yours to climb, knock over and sit on.</p>
+  <table>
+    <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + mouse</td><td>walk, look (arrow keys also turn)</td></tr>
+    <tr><td><kbd>Shift</kbd></td><td>run (loud)</td></tr>
+    <tr><td><kbd>C</kbd> or hold right button</td><td>crouch and stalk: quiet, whiskers forward</td></tr>
+    <tr><td>hold <kbd>Space</kbd>, release</td><td>jump where you're looking. The ring shows the landing; release when the charge reaches the tick</td></tr>
+    <tr><td>tap <kbd>Space</kbd></td><td>pounce (when crouched) or hop</td></tr>
+    <tr><td><kbd>E</kbd> or left click</td><td>swat with a paw</td></tr>
+    <tr><td><kbd>X</kbd></td><td>sit → loaf → stand</td></tr>
+    <tr><td><kbd>H</kbd> · <kbd>L</kbd> · <kbd>B</kbd></td><td>whisker display · lamp · near blur on/off</td></tr>
+  </table>
+  <p>To reach something taller than you, look at its top edge. Headphones help: whiskers brush left and right, and the mouse is small and quiet.</p>
+  <div class="go">Click to start</div>
+</div></div>
+<script src="app.bundle.js"></script>
+</body>
+</html>

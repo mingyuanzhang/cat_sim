@@ -1,0 +1,16 @@
+{
+  "name": "cat-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "First-person cat simulator: cat eyes, whiskers, jumping, hunting.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "browser-check": "node scripts/build.mjs && node scripts/browser-check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}
